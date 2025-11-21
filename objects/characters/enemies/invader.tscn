@@ -1,0 +1,89 @@
+[gd_scene load_steps=12 format=3 uid="uid://crv7pu3ya7hku"]
+
+[ext_resource type="Script" uid="uid://bt2abpvce8k4q" path="res://objects/characters/enemies/invader.gd" id="1_4m340"]
+[ext_resource type="Script" uid="uid://d3k2fbstrol54" path="res://objects/characters/facing.gd" id="2_v3i38"]
+[ext_resource type="Texture2D" uid="uid://vnwx1rr22bb7" path="res://art/monochrome_tilemap_transparent_packed.png" id="3_q2hjm"]
+[ext_resource type="Script" uid="uid://jaxildoomtfw" path="res://objects/hurtbox_2d.gd" id="4_pxjb6"]
+[ext_resource type="Resource" uid="uid://0ctko0qh5che" path="res://objects/characters/enemies/invader.tres" id="5_4m340"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_b1eri"]
+atlas = ExtResource("3_q2hjm")
+region = Rect2(16, 256, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x3p5k"]
+atlas = ExtResource("3_q2hjm")
+region = Rect2(48, 256, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6cfx2"]
+atlas = ExtResource("3_q2hjm")
+region = Rect2(32, 256, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_min7g"]
+atlas = ExtResource("3_q2hjm")
+region = Rect2(0, 256, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_oab6i"]
+animations = [{
+"frames": [],
+"loop": true,
+"name": &"death",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1eri")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3p5k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6cfx2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x3p5k")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_min7g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_b1eri")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_4m340"]
+radius = 5.0
+height = 12.0
+
+[node name="Invader" type="CharacterBody2D"]
+position = Vector2(0, -8)
+collision_layer = 8
+script = ExtResource("1_4m340")
+metadata/_custom_type_script = "uid://dixd5b0u13kf0"
+
+[node name="Facing" type="Node2D" parent="." node_paths=PackedStringArray("character")]
+script = ExtResource("2_v3i38")
+character = NodePath("..")
+metadata/_custom_type_script = "uid://d3k2fbstrol54"
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Facing"]
+sprite_frames = SubResource("SpriteFrames_oab6i")
+animation = &"walk"
+frame_progress = 0.45405373
+
+[node name="HurtBox2D" type="Area2D" parent="Facing"]
+collision_layer = 40
+script = ExtResource("4_pxjb6")
+stats = ExtResource("5_4m340")
+
+[node name="HurtboxShape2D" type="CollisionShape2D" parent="Facing/HurtBox2D"]
+position = Vector2(0, 2)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_4m340")
+
+[node name="PhysicsShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 2)
+rotation = -1.5707964
+shape = SubResource("CapsuleShape2D_4m340")

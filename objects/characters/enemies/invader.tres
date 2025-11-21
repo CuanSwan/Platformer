@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="ObjectStats" load_steps=2 format=3 uid="uid://0ctko0qh5che"]
+
+[ext_resource type="Script" uid="uid://cukqii6v4htui" path="res://objects/object_stats.gd" id="1_jpqxc"]
+
+[resource]
+resource_local_to_scene = true
+script = ExtResource("1_jpqxc")
+metadata/_custom_type_script = "uid://cukqii6v4htui"

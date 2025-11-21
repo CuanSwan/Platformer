@@ -1,0 +1,75 @@
+[gd_resource type="SpriteFrames" load_steps=9 format=3 uid="uid://bm3l2y2t3ljce"]
+
+[ext_resource type="Texture2D" uid="uid://vnwx1rr22bb7" path="res://art/monochrome_tilemap_transparent_packed.png" id="1_af7nt"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_a1t0p"]
+atlas = ExtResource("1_af7nt")
+region = Rect2(96, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pit8j"]
+atlas = ExtResource("1_af7nt")
+region = Rect2(0, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jolqa"]
+atlas = ExtResource("1_af7nt")
+region = Rect2(80, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_e67cm"]
+atlas = ExtResource("1_af7nt")
+region = Rect2(16, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bv6y6"]
+atlas = ExtResource("1_af7nt")
+region = Rect2(32, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_j3ne5"]
+atlas = ExtResource("1_af7nt")
+region = Rect2(48, 192, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_su1fs"]
+atlas = ExtResource("1_af7nt")
+region = Rect2(64, 192, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_a1t0p")
+}],
+"loop": true,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pit8j")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jolqa")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_e67cm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bv6y6")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_j3ne5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_su1fs")
+}],
+"loop": true,
+"name": &"run",
+"speed": 10.0
+}]
